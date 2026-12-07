@@ -1,1 +1,1 @@
-# handwriting-ai-grader
+# delfa-platforrm
