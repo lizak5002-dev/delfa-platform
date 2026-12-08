@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Статус заявок на вычет{% endblock %}
+{% block header %}Мои заявки на налоговый вычет{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <a href="{% url 'tax_deduction_form' %}" class="btn btn-primary mb-3">+ Новая заявка</a>
+        
+        {% if requests %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Ребёнок</th>
+                        <th>Программа</th>
+                        <th>Статус</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for req in requests %}
+                        <tr>
+                            <td>{{ req.created_at|date:"d.m.Y" }}</td>
+                            <td>{{ req.child.user.get_full_name }}</td>
+                            <td>{{ req.program.name }}</td>
+                            <td>
+                                <span class="badge 
+                                    {% if req.status == 'processed' %}bg-success
+                                    {% elif req.status == 'error' %}bg-danger
+                                    {% else %}bg-warning text-dark{% endif %}">
+                                    {{ req.get_status_display }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if req.status == 'processed' %}
+                                    <!-- Если сотрудник приложил файл к заявке (поле bitrix_deal_id можно использовать как ссылку на файл) -->
+                                    <span class="text-success">Готово</span>
+                                {% else %}
+                                    <span class="text-muted">Ожидает</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-info">У вас пока нет заявок на налоговый вычет.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

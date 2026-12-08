@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Мое портфолио{% endblock %}
+{% block header %}Портфолио{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h5>Мои работы</h5>
+    <a href="{% url 'add_portfolio_work' %}" class="btn btn-primary">+ Добавить работу</a>
+</div>
+
+<div class="row">
+    {% for work in works %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if work.image_or_video %}
+                    <!-- Для простоты считаем, что это картинка. Если видео - можно добавить логику -->
+                    <img src="{{ work.image_or_video.url }}" class="card-img-top" alt="{{ work.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div style="height: 200px; background: #e9ecef;" class="d-flex align-items-center justify-content-center text-muted">
+                        Нет файла
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h6 class="card-title">{{ work.title }}</h6>
+                    <p class="card-text small text-muted">{{ work.description|truncatewords:15 }}</p>
+                    <p class="card-text"><small class="text-muted">Предмет: {{ work.subject_name }}</small></p>
+                </div>
+                <div class="card-footer text-muted small">
+                    Добавлено: {{ work.created_at|date:"d.m.Y" }}
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">У вас пока нет работ в портфолио. Нажмите "Добавить работу", чтобы загрузить первую.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

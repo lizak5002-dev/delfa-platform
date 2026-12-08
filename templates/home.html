@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Дельфа{% endblock %}
+{% block header %}Главная панель{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Блок для Родителя -->
+    {% for role in user.roles.all %}
+        {% if role.code == 'parent' %}
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">Мои дети</div>
+                    <div class="card-body">
+                        {% for child in user.parent_profile.children.all %}
+                            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                                <div>
+                                    <h5 class="mb-1">{{ child.user.get_full_name }}</h5>
+                                    <small class="text-muted">Статус: <span class="badge bg-success">{{ child.study_status }}</span></small>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary">Перейти</button>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted">Дети не привязаны.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if role.code == 'student' %}
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">Успеваемость</div>
+                    <div class="card-body">
+                        <h6>Последние оценки:</h6>
+                        {% if latest_grades %}
+                            <ul class="list-group list-group-flush">
+                                {% for grade in latest_grades %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ grade.lesson.name }}
+                                        <span class="badge {% if grade.value == 5 %}bg-success{% elif grade.value == 2 %}bg-danger{% else %}bg-warning text-dark{% endif %} rounded-pill">
+                                            {{ grade.value }}
+                                        </span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-muted">Оценок пока нет</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-success text-white">Посещаемость</div>
+                    <div class="card-body">
+                        <h6>Посещаемость:</h6>
+                        {% if total_lessons > 0 %}
+                            <p>
+                                Посещено: <strong>{{ present_count }}</strong> из <strong>{{ total_lessons }}</strong> занятий
+                            </p>
+                            {% widthratio present_count total_lessons 100 as attendance_percent %}
+                            <div class="progress">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                    style="width: {{ attendance_percent }}%;" 
+                                    aria-valuenow="{{ attendance_percent }}" 
+                                    aria-valuemin="0" 
+                                    aria-valuemax="100">
+                                    {{ attendance_percent }}%
+                                </div>
+                            </div>
+                        {% else %}
+                            <p class="text-muted">Данных о посещаемости пока нет</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <div class="col-12 mt-4">
+        <div class="card">
+            <div class="card-header">Последние новости и объявления</div>
+            <div class="card-body">
+                {% if announcements %}
+                    {% for ann in announcements %}
+                        <div class="alert alert-secondary">
+                            <strong>{{ ann.title }}</strong><br>
+                            <small class="text-muted">{{ ann.created_at|date:"d.m.Y" }}</small>
+                            <p class="mb-0 mt-2">{{ ann.content|truncatewords:20 }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">Новых объявлений нет</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
