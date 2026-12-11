@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from users.views import home, diary_view, profile_view, register_view
-from courses.views import course_list
+from courses.views import course_list, my_courses
 from django.conf import settings
 from django.conf.urls.static import static
 
@@ -36,6 +36,7 @@ urlpatterns = [
     path("portfolio/", include("portfolio.urls")),
     path("contracts/", include("contracts.urls")),
     path("requests/", include("requests.urls")),
+    path('my-courses/', my_courses, name='my_courses'),
 ]
 
 if settings.DEBUG:
