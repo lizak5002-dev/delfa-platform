@@ -38,6 +38,7 @@
                             {% if role.code == 'parent' %}
                                 <li><a href="#">👨‍👩‍👧‍👦 Мои дети</a></li>
                                 <li><a href="{% url 'diary' %}">📖 Дневник</a></li>
+                                <li><a href="{% url 'parent_courses' %}" class="{% if request.resolver_match.url_name == 'parent_courses' %}active{% endif %}">📚 Мои курсы</a></li>
                                 <li><a href="#">💰 Финансы</a></li>
                                 <li><a href="{% url 'documents' %}" class="{% if request.resolver_match.url_name == 'documents' %}active{% endif %}">📄 Документы</a></li>
                             {% endif %}
