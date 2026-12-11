@@ -28,6 +28,8 @@
                 </div>
                 <div class="card-footer text-muted small">
                     Добавлено: {{ work.created_at|date:"d.m.Y" }}
+
+                    <a href="{% url 'edit_portfolio_work' work.pk %}" class="btn btn-sm btn-outline-secondary">✏️ Редактировать</a>
                 </div>
             </div>
         </div>

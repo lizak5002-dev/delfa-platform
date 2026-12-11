@@ -38,6 +38,7 @@ urlpatterns = [
     path("requests/", include("requests.urls")),
     path('my-courses/', my_courses, name='my_courses'),
     path('parent-courses/', parent_courses, name='parent_courses'),
+    path('appeals/', include('core.urls')),
 ]
 
 if settings.DEBUG:

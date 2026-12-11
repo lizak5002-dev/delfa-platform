@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'portfolio',
     'requests',
     'rest_framework',
+    'storages',
 ]
 
 MIDDLEWARE = [
@@ -146,5 +147,30 @@ STATIC_URL = 'static/'
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    },
+}
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://127.0.0.1:6379/1", # /1 — это номер базы данных Redis
+    }
+}
+
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "endpoint_url": "http://127.0.0.1:9000",
+            "access_key": "minioadmin",     
+            "secret_key": "minioadmin",      
+            "bucket_name": "delfa-media",     
+            "region_name": "us-east-1",
+            "signature_version": "s3v4",
+            "addressing_style": "path",      
+        },
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }

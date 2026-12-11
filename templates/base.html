@@ -41,6 +41,7 @@
                                 <li><a href="{% url 'parent_courses' %}" class="{% if request.resolver_match.url_name == 'parent_courses' %}active{% endif %}">📚 Мои курсы</a></li>
                                 <li><a href="#">💰 Финансы</a></li>
                                 <li><a href="{% url 'documents' %}" class="{% if request.resolver_match.url_name == 'documents' %}active{% endif %}">📄 Документы</a></li>
+                                <li><a href="{% url 'appeal_list' %}" class="{% if 'appeals' in request.path %}active{% endif %}">💬 Обращения</a></li>
                             {% endif %}
                             {% if role.code == 'student' %}
                                 <li><a href="{% url 'diary' %}">📖 Дневник</a></li>

@@ -45,6 +45,15 @@ class Appeal(models.Model):
         ANSWERED = "answered", "Отвечено"
         CLOSED = "closed", "Закрыто"
 
+    class Category(models.TextChoices):
+        EDUCATION = "education", "Вопросы по обучению"
+        SCHEDULE = "schedule", "Расписание"
+        PAYMENT = "payment", "Оплата"
+        DOCUMENTS = "documents", "Документы"
+        TEACHER = "teacher", "Преподаватель"
+        TECH = "tech", "Технические вопросы"
+        OTHER = "other", "Другое"
+
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -64,6 +73,9 @@ class Appeal(models.Model):
         max_length=20,
         choices=Status.choices,
         default=Status.NEW,
+    )
+    category = models.CharField(
+        "Категория", max_length=20, choices=Category.choices, default=Category.OTHER
     )
     answer = models.TextField("Ответ", blank=True)
     answered_at = models.DateTimeField("Дата ответа", null=True, blank=True)

@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect,  get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import PortfolioWork
@@ -38,3 +38,26 @@ def add_portfolio_work(request):
         form = PortfolioWorkForm(student=student)
     
     return render(request, 'portfolio/add_work.html', {'form': form})
+
+@login_required
+def edit_portfolio_work(request, pk):
+    if not hasattr(request.user, 'student_profile'):
+        return redirect('home')
+        
+    student = request.user.student_profile
+    
+    # Берем работу по ID, но только если она принадлежит текущему ученику
+    work = get_object_or_404(PortfolioWork, pk=pk, student=student)
+    
+    if request.method == 'POST':
+        # Передаем в форму существующую работу (instance=work) и файлы (request.FILES)
+        form = PortfolioWorkForm(request.POST, request.FILES, instance=work, student=student)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Работа успешно обновлена!")
+            return redirect('portfolio_list')
+    else:
+        # Если это GET-запрос, показываем форму с текущими данными
+        form = PortfolioWorkForm(instance=work, student=student)
+        
+    return render(request, 'portfolio/edit_work.html', {'form': form, 'work': work})
