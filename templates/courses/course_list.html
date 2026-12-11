@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Библиотека курсов{% endblock %}
+{% block header %}Каталог программ обучения{% endblock %}
+
+{% block content %}
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <!-- Картинка-заглушка -->
+            <div style="height: 150px; background-color: #e9ecef; display: flex; align-items: center; justify-content: center; color: #6c757d;">
+                Изображение курса
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ course.name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ course.direction.name }}</h6>
+                
+                {% if course.age_category %}
+                    <span class="badge bg-info text-dark">{{ course.get_age_category_display }}</span>
+                {% endif %}
+                {% if course.default_format %}
+                    <span class="badge bg-secondary">{{ course.get_default_format_display }}</span>
+                {% endif %}
+                
+                <p class="card-text mt-2 text-truncate">{{ course.description|default:"Описание скоро появится..." }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <strong>{{ course.price|default:"Цена по запросу" }} ₽</strong>
+                <button class="btn btn-sm btn-primary">Подробнее</button>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">Пока нет доступных курсов.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

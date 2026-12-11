@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Документы{% endblock %}
+{% block header %}Мои документы{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-info d-flex align-items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-info-circle-fill me-2" viewBox="0 0 16 16">
+                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+            </svg>
+            <div>
+                Здесь собраны ваши договоры, дополнительные соглашения и сертификаты. Если вы не нашли нужный документ, обратитесь к менеджеру.
+            </div>
+        </div>
+
+        {% if contracts %}
+            <div class="row">
+                {% for contract in contracts %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0 text-primary">Договор №{{ contract.name }}</h6>
+                                <span class="badge bg-secondary">{{ contract.date_signed|date:"d.m.Y" }}</span>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-2"><strong>Студент:</strong> {{ contract.student.user.get_full_name }}</p>
+                                <p class="mb-2"><strong>Программа:</strong> {{ contract.program.name|default:"Не указана" }}</p>
+                                <p class="mb-4 text-muted small">Действует до: {{ contract.date_end|date:"d.m.Y" }}</p>
+
+                                <h6 class="border-bottom pb-2">Прикрепленные файлы:</h6>
+                                <ul class="list-group list-group-flush">
+                                    <!-- Основной договор -->
+                                    {% if contract.contract_file %}
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <div><i class="bi bi-file-earmark-pdf text-danger me-2"></i> Основной договор</div>
+                                            <a href="{{ contract.contract_file.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Скачать</a>
+                                        </li>
+                                    {% endif %}
+
+                                    <!-- Доп. соглашение -->
+                                    {% if contract.agreement_file %}
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <div><i class="bi bi-file-earmark-text text-warning me-2"></i> Доп. соглашение</div>
+                                            <a href="{{ contract.agreement_file.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Скачать</a>
+                                        </li>
+                                    {% endif %}
+
+                                    <!-- Сертификат -->
+                                    {% if contract.certificate_file %}
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <div><i class="bi bi-award text-success me-2"></i> Сертификат / Диплом</div>
+                                            <a href="{{ contract.certificate_file.url }}" target="_blank" class="btn btn-sm btn-outline-success">Скачать</a>
+                                        </li>
+                                    {% endif %}
+                                    
+                                    <!-- Документ для налогового вычета -->
+                                    {% if contract.tax_deduction_file %}
+                                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                            <div><i class="bi bi-receipt text-info me-2"></i> Документ для налогового вычета</div>
+                                            <a href="{{ contract.tax_deduction_file.url }}" target="_blank" class="btn btn-sm btn-outline-info">Скачать</a>
+                                        </li>
+                                    {% endif %}
+
+                                    {% if not contract.contract_file and not contract.agreement_file and not contract.certificate_file %}
+                                        <li class="list-group-item text-muted px-0">Файлы еще не загружены</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <h4 class="text-muted mb-3">У вас пока нет документов</h4>
+                    <p>Как только менеджер загрузит договор или вы получите сертификат, они появятся здесь.</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
