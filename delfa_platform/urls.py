@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
-from users.views import home, diary_view, profile_view, register_view
+from users.views import home, diary_view, profile_view, register_view, child_profile
 from courses.views import course_list, my_courses, parent_courses
 from django.conf import settings
 from django.conf.urls.static import static
@@ -39,6 +39,7 @@ urlpatterns = [
     path('my-courses/', my_courses, name='my_courses'),
     path('parent-courses/', parent_courses, name='parent_courses'),
     path('appeals/', include('core.urls')),
+    path('child/<int:student_id>/', child_profile, name='child_profile'),
 ]
 
 if settings.DEBUG:

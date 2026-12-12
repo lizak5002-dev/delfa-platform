@@ -48,7 +48,6 @@
                                 <li><a href="{% url 'my_courses' %}" class="{% if request.resolver_match.url_name == 'my_courses' %}active{% endif %}">📚 Мои курсы</a></li>
                                 <li><a href="#">🤖 ИИ-помощник</a></li>
                                 <li><a href="{% url 'portfolio_list' %}" class="{% if 'portfolio' in request.path %}active{% endif %}">🏆 Портфолио</a></li>
-                                <li><a href="{% url 'documents' %}" class="{% if request.resolver_match.url_name == 'documents' %}active{% endif %}">📄 Документы</a></li>
                             {% endif %}
                         {% endfor %}
                         

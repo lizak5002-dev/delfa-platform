@@ -25,7 +25,7 @@
                                 <span class="badge bg-secondary">{{ contract.date_signed|date:"d.m.Y" }}</span>
                             </div>
                             <div class="card-body">
-                                <p class="mb-2"><strong>Студент:</strong> {{ contract.student.user.get_full_name }}</p>
+                                <p class="mb-2"><strong>Обучающийся:</strong> {{ contract.student.user.get_full_name }}</p>
                                 <p class="mb-2"><strong>Программа:</strong> {{ contract.program.name|default:"Не указана" }}</p>
                                 <p class="mb-4 text-muted small">Действует до: {{ contract.date_end|date:"d.m.Y" }}</p>
 

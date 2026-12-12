@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль: {{ child.user.get_full_name }}{% endblock %}
+{% block header %}Профиль обучающегося{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Левая колонка: Личная информация -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                Основная информация
+            </div>
+            <div class="card-body">
+                <h4 class="mb-3">{{ child.user.get_full_name }}</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><strong>Дата рождения:</strong> {{ child.birth_date|date:"d.m.Y"|default:"Не указана" }}</li>
+                    <li class="mb-2"><strong>Статус:</strong> 
+                        {% if active_contracts %}
+                            <span class="badge bg-success">Обучается</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Завершил обучение</span>
+                        {% endif %}
+                    </li>
+                    <li class="mb-2"><strong>Контактный телефон:</strong> {{ child.user.phone|default:"Не указан" }}</li>
+                    <li class="mb-2"><strong>Email:</strong> {{ child.user.email|default:"Не указан" }}</li>
+                </ul>
+                
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary w-100 mt-3">← Назад на главную</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка: Обучение -->
+    <div class="col-md-8">
+        
+        <!-- Текущее обучение -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                Текущие программы
+            </div>
+            <div class="card-body">
+                {% if active_contracts %}
+                    <div class="row">
+                        {% for contract in active_contracts %}
+                            <div class="col-md-6 mb-3">
+                                <div class="border rounded p-3 h-100">
+                                    <h6 class="fw-bold">{{ contract.program.name }}</h6>
+                                    <p class="small text-muted mb-1">Направление: {{ contract.program.direction.name }}</p>
+                                    <p class="small text-muted mb-1">Дата окончания: {{ contract.date_end|date:"d.m.Y" }}</p>
+                                    <a href="{% url 'parent_courses' %}" class="btn btn-sm btn-outline-primary mt-2">Подробнее о курсах</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted mb-0">Нет активных программ.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Завершенное обучение -->
+        {% if completed_contracts %}
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                Завершенные программы
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for contract in completed_contracts %}
+                        <div class="col-md-6 mb-3">
+                            <div class="border rounded p-3 h-100 bg-light opacity-75">
+                                <h6 class="fw-bold">{{ contract.program.name }}</h6>
+                                <p class="small text-muted mb-0">Завершено: {{ contract.date_end|date:"d.m.Y" }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+    </div>
+</div>
+{% endblock %}
