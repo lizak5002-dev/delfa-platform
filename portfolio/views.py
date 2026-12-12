@@ -61,3 +61,18 @@ def edit_portfolio_work(request, pk):
         form = PortfolioWorkForm(instance=work, student=student)
         
     return render(request, 'portfolio/edit_work.html', {'form': form, 'work': work})
+
+@login_required
+def delete_portfolio_work(request, pk):
+    if not hasattr(request.user, 'student_profile'):
+        return redirect('home')
+        
+    student = request.user.student_profile
+    work = get_object_or_404(PortfolioWork, pk=pk, student=student)
+    
+    if request.method == 'POST':
+        work.delete()
+        messages.success(request, "Работа успешно удалена из портфолио.")
+        return redirect('portfolio_list')
+        
+    return render(request, 'portfolio/delete_work.html', {'work': work})

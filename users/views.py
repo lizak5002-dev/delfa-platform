@@ -1,10 +1,11 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from .models import User
+from .models import User, Student
 from django.contrib import messages
 from .forms import UserProfileForm, CustomUserCreationForm
 from django.contrib.auth import login
 from django.utils import timezone
+from contracts.models import Contract
 
 # Импорты моделей
 from courses.models import Group, Program
@@ -96,3 +97,30 @@ def register_view(request):
         form = CustomUserCreationForm()
 
     return render(request, 'registration/register.html', {'form': form})
+
+@login_required
+def child_profile(request, student_id):
+    if not hasattr(request.user, 'parent_profile'):
+        return redirect('home')
+    
+    parent = request.user.parent_profile
+    
+    # Берем ребенка по ID, но только если он привязан к текущему родителю!
+    # Если кто-то введет чужой ID в URL, получит 404.
+    child = get_object_or_404(Student, id=student_id, parents=parent)
+    
+    # Получаем договоры ребенка
+    contracts = Contract.objects.filter(student=child).order_by('-date_signed')
+    
+    # Разделяем на активные и завершенные
+    today = timezone.now().date()
+    active_contracts = [c for c in contracts if c.date_end >= today]
+    completed_contracts = [c for c in contracts if c.date_end < today]
+
+    context = {
+        'child': child,
+        'active_contracts': active_contracts,
+        'completed_contracts': completed_contracts,
+    }
+    
+    return render(request, 'users/child_profile.html', context)
