@@ -82,3 +82,6 @@ celerybeat-schedule
 .coverage
 htmlcov/
 .pytest_cache/
+
+# Test credentials - never commit
+test_users_credentials_*.csv
